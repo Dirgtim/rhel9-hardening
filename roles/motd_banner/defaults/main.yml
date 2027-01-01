@@ -1,0 +1,5 @@
+---
+motd_banner_file_path: /etc/motd
+motd_banner_issue_path: /etc/issue
+motd_banner_organization: "Example Organization"
+motd_banner_contact: "admin@example.com"

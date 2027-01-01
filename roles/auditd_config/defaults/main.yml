@@ -1,0 +1,15 @@
+---
+auditd_config_packages:
+  - audit
+  - audit-libs
+
+auditd_config_file_path: /etc/audit/auditd.conf
+auditd_config_rules_path: /etc/audit/rules.d/50-cis-baseline.rules
+
+auditd_config_max_log_file: 8
+auditd_config_max_log_file_action: keep_logs
+auditd_config_space_left_action: email
+auditd_config_admin_space_left_action: suspend
+
+# Level 2 option: append "-e 2" so rules cannot be changed until reboot.
+auditd_config_immutable: false

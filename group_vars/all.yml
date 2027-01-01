@@ -1,0 +1,43 @@
+---
+# Global configuration knobs for the RHEL 9 hardening framework.
+# Defaults here are conservative: safe on any stock RHEL 9 system.
+# Override per group/host as needed; never commit real environment values.
+
+# --- SSH -------------------------------------------------------------
+# CIS recommends disabling password authentication once key-based auth
+# is verified for every account. Flip to true only with a documented
+# break-glass procedure.
+ssh_hardening_password_authentication: false
+ssh_hardening_permit_root_login: "no"
+ssh_hardening_max_auth_tries: 4
+ssh_hardening_client_alive_interval: 300
+ssh_hardening_client_alive_count_max: 2
+
+# --- Kernel / sysctl -------------------------------------------------
+# Level 2 option: disable IPv6 entirely on hosts that do not use it.
+kernel_parameters_disable_ipv6: false
+
+# --- Firewall --------------------------------------------------------
+firewalld_baseline_default_zone: public
+firewalld_baseline_allowed_services:
+  - ssh
+firewalld_baseline_allowed_ports: []
+# - port: 443
+#   protocol: tcp
+
+# --- Packages --------------------------------------------------------
+# Optional removal of vsftpd; enable only if FTP is truly unused.
+packages_blacklist_remove_vsftpd: false
+
+# --- Banner ----------------------------------------------------------
+motd_banner_organization: "Example Organization"
+motd_banner_contact: "admin@example.com"
+
+# --- Audit -----------------------------------------------------------
+# Level 2 option: make audit rules immutable (requires reboot to change).
+auditd_config_immutable: false
+
+# --- Red Hat Insights remediations -----------------------------------
+# Directory where Advisor-generated playbooks are placed before running
+# playbooks/insights_remediation.yml. Git-ignored by design.
+insights_remediations_dir: "{{ playbook_dir }}/insights"

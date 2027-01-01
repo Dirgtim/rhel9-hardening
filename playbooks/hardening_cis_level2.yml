@@ -1,0 +1,23 @@
+---
+# CIS Level 2 profile: stricter controls on top of the Level 1 baseline.
+# Expect functional trade-offs; see docs/CIS-LEVELS.md before enabling.
+- name: Apply CIS Level 2 hardening additions
+  hosts: all
+  become: true
+  gather_facts: false
+
+  roles:
+    - role: kernel_parameters
+      kernel_parameters_disable_ipv6: true
+      kernel_parameters_kptr_restrict: "2"
+      tags: [hardening, network, always]
+
+    - role: ssh_hardening
+      ssh_hardening_allow_tcp_forwarding: "no"
+      ssh_hardening_allow_agent_forwarding: "no"
+      ssh_hardening_max_auth_tries: 3
+      tags: [hardening, ssh, always]
+
+    - role: auditd_config
+      auditd_config_immutable: true
+      tags: [hardening, audit]

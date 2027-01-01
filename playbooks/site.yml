@@ -1,0 +1,6 @@
+---
+- name: RHEL 9 CIS hardening - full run (Level 1 + Level 2)
+  ansible.builtin.import_playbook: hardening_cis_level1.yml
+
+- name: RHEL 9 CIS hardening - Level 2 additions
+  ansible.builtin.import_playbook: hardening_cis_level2.yml

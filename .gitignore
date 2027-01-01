@@ -1,0 +1,19 @@
+# Virtual environments
+.venv/
+venv/
+
+# Ansible artifacts
+.ansible/
+*.retry
+reports/
+playbooks/insights/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS noise
+.idea/
+.vscode/
+*.swp
+.DS_Store

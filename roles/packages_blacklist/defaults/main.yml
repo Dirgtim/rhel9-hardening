@@ -1,0 +1,10 @@
+---
+# CIS Level 1: legacy/insecure network services must not be installed.
+packages_blacklist_list:
+  - telnet-server
+  - rsh-server
+  - tftp-server
+  - talk
+
+# Optional removal; enable only when FTP service is genuinely unused.
+packages_blacklist_remove_vsftpd: false

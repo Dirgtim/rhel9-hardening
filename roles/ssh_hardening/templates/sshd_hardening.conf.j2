@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+# Deployed by the rhel9-hardening ssh_hardening role (CIS benchmark aligned).
+# Validated with `sshd -t -f %s` before activation.
+
+PermitRootLogin {{ ssh_hardening_permit_root_login }}
+PasswordAuthentication {{ 'yes' if ssh_hardening_password_authentication | bool else 'no' }}
+MaxAuthTries {{ ssh_hardening_max_auth_tries }}
+ClientAliveInterval {{ ssh_hardening_client_alive_interval }}
+ClientAliveCountMax {{ ssh_hardening_client_alive_count_max }}
+X11Forwarding {{ ssh_hardening_x11_forwarding }}
+AllowTcpForwarding {{ ssh_hardening_allow_tcp_forwarding }}
+AllowAgentForwarding {{ ssh_hardening_allow_agent_forwarding }}

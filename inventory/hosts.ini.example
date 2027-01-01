@@ -1,0 +1,15 @@
+# Copy this file to inventory/hosts.ini and edit it for your environment.
+# Never commit the real inventory file; only this example belongs in git.
+
+[hardening_targets]
+# RFC 5737 documentation addresses - replace with your real hosts.
+# 192.0.2.10
+# 192.0.2.11
+
+[hardening_targets:vars]
+ansible_user=<CHANGEME>
+# become_method is configured globally in ansible.cfg (sudo).
+ansible_ssh_common_args='-o StrictHostKeyChecking=accept-new'
+
+[rhel9:children]
+hardening_targets

@@ -1,0 +1,47 @@
+---
+- name: Ensure firewalld is installed
+  ansible.builtin.package:
+    name: firewalld
+    state: present
+
+- name: Ensure firewalld is enabled and running
+  ansible.builtin.systemd:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Ensure the default zone exists and is configured
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_baseline_default_zone }}"
+    state: present
+    permanent: true
+    immediate: true
+  changed_when: false
+
+- name: Allow baseline services in the default zone
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_baseline_default_zone }}"
+    service: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: "{{ firewalld_baseline_allowed_services }}"
+  loop_control:
+    label: "service:{{ item }}"
+  notify:
+    - Restart firewalld
+  tags: [hardening, network]
+
+- name: Allow additional ports in the default zone
+  ansible.posix.firewalld:
+    zone: "{{ firewalld_default_zone }}"
+    port: "{{ item.port }}/{{ item.protocol }}"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: "{{ firewalld_baseline_allowed_ports }}"
+  loop_control:
+    label: "port:{{ item.port }}/{{ item.protocol }}"
+  notify:
+    - Restart firewalld
+  tags: [hardening, network]

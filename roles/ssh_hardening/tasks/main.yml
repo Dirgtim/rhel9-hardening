@@ -1,0 +1,41 @@
+---
+# Rescue path: ALWAYS keep your current SSH session open while this role
+# runs. The generated drop-in is validated with `sshd -t` before the new
+# configuration can ever be activated, and sshd is reloaded (not restarted
+# client sessions). If you are locked out, the role README documents the
+# console-based rollback procedure.
+- name: Ensure openssh-server is installed
+  ansible.builtin.package:
+    name: openssh-server
+    state: present
+
+- name: Ensure sshd_config.d include directory exists
+  ansible.builtin.file:
+    path: "{{ ssh_hardening_include_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Validate current sshd configuration before making changes
+  ansible.builtin.command:
+    argv:
+      - /usr/sbin/sshd
+      - -t
+    # Fail early with a clear message if the pre-existing config is broken.
+  changed_when: false
+
+- name: Deploy hardened sshd drop-in configuration
+  ansible.builtin.template:
+    src: sshd_hardening.conf.j2
+    dest: "{{ ssh_hardening_config_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+    validate: /usr/sbin/sshd -t -f %s
+  notify:
+    - Restart sshd
+
+- name: Ensure sshd is enabled and running
+  ansible.builtin.systemd:
+    name: sshd
+    state: started
+    enabled: true

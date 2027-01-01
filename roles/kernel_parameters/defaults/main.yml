@@ -1,0 +1,26 @@
+---
+kernel_parameters_sysctl_file: /etc/sysctl.d/90-cis-hardening.conf
+
+# Applied via ansible.posix.sysctl. Values are strings on purpose so that
+# YAML never interprets them as booleans.
+kernel_parameters_sysctl_settings:
+  net.ipv4.ip_forward: "0"
+  net.ipv4.conf.all.rp_filter: "1"
+  net.ipv4.conf.default.rp_filter: "1"
+  net.ipv4.conf.all.accept_redirects: "0"
+  net.ipv4.conf.default.accept_redirects: "0"
+  net.ipv4.conf.all.send_redirects: "0"
+  net.ipv4.conf.default.send_redirects: "0"
+  net.ipv4.conf.all.accept_source_route: "0"
+  net.ipv4.conf.default.accept_source_route: "0"
+  net.ipv4.conf.all.log_martians: "1"
+  fs.suid_dumpable: "0"
+  kernel.dmesg_restrict: "1"
+  kernel.kptr_restrict: "1"
+  kernel.randomize_va_space: "2"
+
+# Level 2 option: disable IPv6 when the host does not use it.
+kernel_parameters_disable_ipv6: false
+
+# Level 2: stricter kernel pointer restriction ("2") set in the play.
+kernel_parameters_kptr_restrict: "1"

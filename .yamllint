@@ -1,0 +1,18 @@
+---
+extends: default
+
+ignore: |
+  .venv/
+
+rules:
+  line-length:
+    max: 160
+  comments-indentation: disable
+  truthy:
+    allowed-values:
+      - "true"
+      - "false"
+      - "on"
+      - "off"
+  indentation:
+    indent-sequences: consistent

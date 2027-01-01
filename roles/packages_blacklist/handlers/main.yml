@@ -1,0 +1,7 @@
+---
+# Handlers kept empty by design: package removal needs no service restart.
+- name: No-op placeholder for packages_blacklist
+  ansible.builtin.debug:
+    msg: "packages_blacklist has no service handlers"
+  when: false
+  listen: never

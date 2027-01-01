@@ -1,0 +1,13 @@
+---
+- name: Remove insecure legacy packages
+  ansible.builtin.package:
+    name: "{{ packages_blacklist_list }}"
+    state: absent
+  tags: [hardening, packages]
+
+- name: Remove vsftpd when enabled
+  ansible.builtin.package:
+    name: vsftpd
+    state: absent
+  when: packages_blacklist_remove_vsftpd | bool
+  tags: [hardening, packages]

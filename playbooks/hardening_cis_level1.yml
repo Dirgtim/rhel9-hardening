@@ -1,0 +1,24 @@
+---
+- name: Apply CIS Level 1 baseline hardening
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: packages_blacklist
+      tags: [hardening, packages]
+
+    - role: ssh_hardening
+      tags: [hardening, ssh, always]
+
+    - role: kernel_parameters
+      tags: [hardening, network, always]
+
+    - role: firewalld_baseline
+      tags: [hardening, network]
+
+    - role: auditd_config
+      tags: [hardening, audit]
+
+    - role: motd_banner
+      tags: [hardening]

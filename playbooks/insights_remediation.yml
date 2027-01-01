@@ -1,0 +1,60 @@
+---
+# Framework playbook for Red Hat Insights Advisor remediations.
+#
+# Workflow (documented in docs/INSIGHTS.md):
+#   1. In Red Hat Insights, review Advisor recommendations for the host.
+#   2. Export the remediation playbook and place it into
+#      playbooks/insights/ (git-ignored). Scripts/remediate_from_insights.sh
+#      automates this step.
+#   3. Always review the generated playbook before running it.
+#   4. Run this playbook with --check --diff first, then apply for real.
+#
+# Red Hat Insights itself requires an active Red Hat subscription.
+- name: Run Red Hat Insights Advisor remediation playbooks
+  hosts: all
+  become: true
+  gather_facts: false
+  vars:
+    insights_remediations_dir: "{{ playbook_dir }}/insights"
+
+  tasks:
+    - name: Check for the Insights remediation playbook directory
+      ansible.builtin.stat:
+        path: "{{ insights_remediations_dir }}"
+      register: insights_dir
+      tags: [insights, remediation]
+
+    - name: Find remediation playbooks placed by the operator
+      ansible.builtin.find:
+        paths: "{{ insights_remediations_dir }}"
+        patterns: "*.yml"
+        file_type: file
+      register: insights_playbooks
+      when: insights_dir.stat.isdir | default(false)
+      tags: [insights, remediation]
+
+    - name: List available Insights remediation playbooks
+      ansible.builtin.debug:
+        msg: "Found remediation playbook: {{ item.path }}"
+      loop: "{{ insights_playbooks.files | default([]) }}"
+      loop_control:
+        label: "{{ item.path | basename }}"
+      tags: [insights, remediation]
+
+    - name: Apply Insights remediation playbooks in filename order
+      ansible.builtin.include_tasks: "{{ item.path }}"
+      loop: "{{ insights_playbooks.files | default([]) | sort(attribute='path') }}"
+      loop_control:
+        label: "{{ item.path | basename }}"
+      when: insights_playbooks.files | default([]) | length > 0
+      tags: [insights, remediation]
+
+    - name: Explain how to enable the Insights flow when nothing is staged
+      ansible.builtin.debug:
+        msg: >-
+          No remediation playbooks found in {{ insights_remediations_dir }}.
+          Export a playbook from Red Hat Insights Advisor (see
+          docs/INSIGHTS.md) or run scripts/remediate_from_insights.sh.
+      when: not (insights_dir.stat.isdir | default(false))
+        or (insights_playbooks.files | default([]) | length == 0)
+      tags: [insights, remediation]

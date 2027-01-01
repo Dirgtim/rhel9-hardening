@@ -1,0 +1,7 @@
+---
+# No services are managed by this role; handlers file kept for consistency.
+- name: No-op placeholder for motd_banner
+  ansible.builtin.debug:
+    msg: "motd_banner has no service handlers"
+  when: false
+  listen: never

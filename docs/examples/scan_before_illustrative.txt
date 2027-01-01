@@ -1,0 +1,50 @@
+ILLUSTRATIVE SAMPLE - NOT A REAL SCAN OUTPUT
+============================================
+
+This file demonstrates the format of an OpenSCAP CIS scan on an
+unhardened RHEL 9 host. It was NOT produced by executing a scan on a
+real system. Do not quote these numbers as real results.
+
+Command:
+  sudo oscap xccdf eval \
+    --profile xccdf_org.ssgproject.content_profile_cis \
+    --results-arf scap-results-before.xml \
+    --report scap-report-before.html \
+    /usr/share/xml/scap/scap-security-guide/ssg-rhel9-ds.xml
+
+Console output (illustrative):
+
+  Title   Ensure rsyslog is installed
+  Rule    xccdf_org.ssgproject.content_rule_rsyslog_installed
+  Result  pass
+
+  Title   Ensure SSH root login is disabled
+  Rule    xccdf_org.ssgproject.content_rule_sshd_disable_root_login
+  Result  fail
+
+  Title   Ensure password reuse is limited
+  Rule    xccdf_org.ssgproject.content_rule_accounts_password_pam_pwquality_reuse
+  Result  fail
+
+  Title   Ensure telnet-server is not installed
+  Rule    xccdf_org.ssgproject.content_rule_package_telnet-server_removed
+  Result  pass
+
+  Title   Ensure firewall is active
+  Rule    xccdf_org.ssgproject.content_rule_firewalld_active
+  Result  fail
+
+  ...
+
+Summary (illustrative):
+
+================ OpenSCAP scan summary ================
+ Datastream : /usr/share/xml/scap/scap-security-guide/ssg-rhel9-ds.xml
+ Profile    : xccdf_org.ssgproject.content_profile_cis
+ ARF result : reports/openscap/scap-results-before.xml
+ HTML report: reports/openscap/scap-report-before.html
+ Rules passed : 87
+ Rules failed : 94
+ Other states : 62 (notchecked/notapplicable/...)
+ Pass rate    : 48% (pass / (pass + fail))
+=======================================================

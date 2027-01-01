@@ -1,0 +1,18 @@
+---
+galaxy_info:
+  author: Dirgtim
+  description: auditd installation and CIS baseline rules for RHEL 9
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - security
+    - hardening
+    - cis
+    - rhel9
+    - auditd
+
+dependencies: []

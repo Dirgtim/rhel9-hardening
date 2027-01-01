@@ -1,0 +1,12 @@
+---
+- name: Restart auditd
+  ansible.builtin.systemd:
+    name: auditd
+    state: restarted
+
+- name: Load audit rules
+  ansible.builtin.command:
+    argv:
+      - /sbin/augenrules
+      - --load
+  changed_when: true

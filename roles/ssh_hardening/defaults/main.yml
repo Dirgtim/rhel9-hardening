@@ -1,0 +1,16 @@
+---
+# Conservative defaults; override in group_vars or at the play level.
+ssh_hardening_config_path: /etc/ssh/sshd_config.d/50-hardening.conf
+ssh_hardening_include_dir: /etc/ssh/sshd_config.d
+
+ssh_hardening_permit_root_login: "no"
+# CIS L1 recommends "false". Keep true only with a documented break-glass
+# procedure and verified key-based access.
+ssh_hardening_password_authentication: false
+ssh_hardening_max_auth_tries: 4
+ssh_hardening_client_alive_interval: 300
+ssh_hardening_client_alive_count_max: 2
+ssh_hardening_x11_forwarding: "no"
+# Level 2 stricter options
+ssh_hardening_allow_tcp_forwarding: "yes"
+ssh_hardening_allow_agent_forwarding: "yes"

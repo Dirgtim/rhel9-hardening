@@ -1,0 +1,51 @@
+ILLUSTRATIVE SAMPLE - NOT A REAL SCAN OUTPUT
+============================================
+
+This file demonstrates the format of an OpenSCAP CIS scan on a RHEL 9
+host AFTER applying the Level 1 + Level 2 playbooks from this
+repository. It was NOT produced by executing a scan on a real system.
+Do not quote these numbers as real results.
+
+Command:
+  sudo ./scripts/openscap_scan.sh reports/openscap-after
+
+Console output (illustrative):
+
+  Title   Ensure SSH root login is disabled
+  Rule    xccdf_org.ssgproject.content_rule_sshd_disable_root_login
+  Result  pass
+
+  Title   Ensure SSH MaxAuthTries is set to 4 or less
+  Rule    xccdf_org.ssgproject.content_rule_sshd_set_maxauthtries
+  Result  pass
+
+  Title   Ensure telnet-server is not installed
+  Rule    xccdf_org.ssgproject.content_rule_package_telnet-server_removed
+  Result  pass
+
+  Title   Ensure kernel parameters enforce redirect handling
+  Rule    xccdf_org.ssgproject.content_rule_sysctl_net_ipv4_conf_all_accept_redirects
+  Result  pass
+
+  Title   Ensure audit rules cover identity changes
+  Rule    xccdf_org.ssgproject.content_rule_audit_rules_identity
+  Result  pass
+
+  ...
+
+Summary (illustrative):
+
+================ OpenSCAP scan summary ================
+ Datastream : /usr/share/xml/scap/scap-security-guide/ssg-rhel9-ds.xml
+ Profile    : xccdf_org.ssgproject.content_profile_cis
+ ARF result : reports/openscap-after/scap-results-after.xml
+ HTML report: reports/openscap-after/scap-report-after.html
+ Rules passed : 148
+ Rules failed : 33
+ Other states : 62 (notchecked/notapplicable/...)
+ Pass rate    : 82% (pass / (pass + fail))
+=======================================================
+
+Remaining fails typically require environment-specific decisions
+(e.g. password authentication for break-glass access, Grub2 password,
+or USB storage restrictions) and are documented as exceptions.

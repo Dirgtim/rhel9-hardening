@@ -1,0 +1,11 @@
+---
+firewalld_baseline_default_zone: public
+
+# Baseline: SSH only. Add services/ports through these lists, never by
+# disabling firewalld.
+firewalld_baseline_allowed_services:
+  - ssh
+
+firewalld_baseline_allowed_ports: []
+# - port: 443
+#   protocol: tcp

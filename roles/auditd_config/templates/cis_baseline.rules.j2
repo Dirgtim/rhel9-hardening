@@ -1,0 +1,58 @@
+# {{ ansible_managed }}
+# CIS baseline audit rules - deployed by the rhel9-hardening auditd_config role.
+
+## Identity and authentication files
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+-w /etc/sudoers -p wa -k scope
+-w /etc/sudoers.d/ -p wa -k scope
+
+## Time change
+-w /etc/chrony.conf -p wa -k time-change
+-w /etc/chrony.keys -p wa -k time-change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -k time-change
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -k time-change
+-a always,exit -F arch=b64 -S clock_settime -k time-change
+-a always,exit -F arch=b32 -S clock_settime -k time-change
+
+## Network environment
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -k system-locale
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -k system-locale
+-w /etc/issue -p wa -k system-locale
+-w /etc/issue.net -p wa -k system-locale
+-w /etc/hosts -p wa -k system-locale
+-w /etc/sysconfig/network -p wa -k system-locale
+-w /etc/sysconfig/network-scripts/ -p wa -k system-locale
+
+## Login and session events
+-w /var/log/lastlog -p wa -k logins
+-w /var/run/faillock/ -p wa -k logins
+
+## Permission modifications
+-a always,exit -F arch=b64 -S chmod -S fchmod -S fchmodat -k perm_mod
+-a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -k perm_mod
+-a always,exit -F arch=b64 -S chown -S fchown -S fchownat -S lchown -k perm_mod
+-a always,exit -F arch=b32 -S chown -S fchown -S fchownat -S lchown -k perm_mod
+-a always,exit -F arch=b64 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -k perm_mod
+-a always,exit -F arch=b32 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -k perm_mod
+
+## Filesystem mount operations
+-a always,exit -F arch=b64 -S mount -S umount2 -k mounts
+-a always,exit -F arch=b32 -S mount -S umount -k mounts
+
+## Unauthorized access attempts
+-a always,exit -F arch=b64 -S creat -S open -S openat -S truncate -S ftruncate -S unlink -S rename -F dir=/etc/sudoers.d -F perm=wa -k actions
+-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -S unlink -S rename -F dir=/etc/sudoers.d -F perm=wa -k actions
+
+## Audit configuration tampering
+-w /etc/audit/ -p wa -k audit-config
+-w /etc/libaudit.conf -p wa -k audit-config
+-w /etc/audit/rules.d/ -p wa -k audit-config
+-w /var/log/audit/ -p wa -k audit-config
+
+{% if auditd_config_immutable | bool %}
+## Make rules immutable (Level 2) - requires reboot to change.
+-e 2
+{% endif %}

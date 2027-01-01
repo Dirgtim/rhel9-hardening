@@ -1,0 +1,7 @@
+---
+# Applied only after the drop-in passed `sshd -t -f %s` validation.
+# Reload keeps existing client sessions alive; do not switch to restarted.
+- name: Restart sshd
+  ansible.builtin.systemd:
+    name: sshd
+    state: reloaded
