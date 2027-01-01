@@ -1,4 +1,9 @@
 ---
+
+- name: Detect running systemd init (skip service management in containers)
+  ansible.builtin.stat:
+    path: /run/systemd/system
+  register: r9h_systemd_running
 - name: Ensure auditd packages are installed
   ansible.builtin.package:
     name: "{{ auditd_config_packages }}"
@@ -33,3 +38,4 @@
     state: started
     enabled: true
   tags: [hardening, audit]
+  when: r9h_systemd_running.stat.exists

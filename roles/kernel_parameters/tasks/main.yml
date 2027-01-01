@@ -14,13 +14,19 @@
   when: kernel_parameters_disable_ipv6 | bool
   tags: [hardening, network, always]
 
+- name: Ensure sysctl.d drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/sysctl.d
+    state: directory
+    mode: "0755"
+
 - name: Apply hardened sysctl parameters
   ansible.posix.sysctl:
     name: "{{ item.key }}"
     value: "{{ item.value }}"
     state: present
     sysctl_file: "{{ kernel_parameters_sysctl_file }}"
-    sysctl_set: true
+    sysctl_set: false
     reload: false
   loop: "{{ kernel_parameters_effective_settings | dict2items | sort(attribute='key') }}"
   loop_control:

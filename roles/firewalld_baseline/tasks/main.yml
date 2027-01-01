@@ -1,14 +1,21 @@
 ---
+
+- name: Detect running systemd init (skip service management in containers)
+  ansible.builtin.stat:
+    path: /run/systemd/system
+  register: r9h_systemd_running
 - name: Ensure firewalld is installed
   ansible.builtin.package:
     name: firewalld
     state: present
+  when: r9h_systemd_running.stat.exists
 
 - name: Ensure firewalld is enabled and running
   ansible.builtin.systemd:
     name: firewalld
     state: started
     enabled: true
+  when: r9h_systemd_running.stat.exists
 
 - name: Ensure the default zone exists and is configured
   ansible.posix.firewalld:
@@ -17,6 +24,7 @@
     permanent: true
     immediate: true
   changed_when: false
+  when: r9h_systemd_running.stat.exists
 
 - name: Allow baseline services in the default zone
   ansible.posix.firewalld:
@@ -31,6 +39,7 @@
   notify:
     - Restart firewalld
   tags: [hardening, network]
+  when: r9h_systemd_running.stat.exists
 
 - name: Allow additional ports in the default zone
   ansible.posix.firewalld:
@@ -45,3 +54,4 @@
   notify:
     - Restart firewalld
   tags: [hardening, network]
+  when: r9h_systemd_running.stat.exists

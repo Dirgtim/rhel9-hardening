@@ -3,6 +3,7 @@
   ansible.builtin.systemd:
     name: auditd
     state: restarted
+  when: r9h_systemd_running.stat.exists
 
 - name: Load audit rules
   ansible.builtin.command:

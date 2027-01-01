@@ -5,3 +5,4 @@
       - /usr/sbin/sysctl
       - --system
   changed_when: true
+  when: r9h_systemd_running.stat.exists

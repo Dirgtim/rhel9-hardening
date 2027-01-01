@@ -1,4 +1,9 @@
 ---
+
+- name: Detect running systemd init (skip service management in containers)
+  ansible.builtin.stat:
+    path: /run/systemd/system
+  register: r9h_systemd_running
 # Rescue path: ALWAYS keep your current SSH session open while this role
 # runs. The generated drop-in is validated with `sshd -t` before the new
 # configuration can ever be activated, and sshd is reloaded (not restarted
@@ -39,3 +44,4 @@
     name: sshd
     state: started
     enabled: true
+  when: r9h_systemd_running.stat.exists
